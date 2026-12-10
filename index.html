@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>JKT48 School Idol Festival</title>
+<meta name="claude:search" content="A fan-made rhythm game in the style of Love Live! School Idol Festival. Pick nine JKT48 members as your center, then tap the nine circles in time with notes flying out from the middle. Pink idol-game look with combo, score rank bar and judgments.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pk:#ff4f9a;--bg:#ffe3f0;--ink:#3a2340;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1730;--ink:#ffe9f4;--card:#41254a}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(90deg,#ff6fae,#ff3d8f);color:#fff;font-weight:700;font-size:13px}
+.rank{background:#fff;color:var(--pk);border-radius:10px;padding:2px 10px;font-size:18px}
+.bar{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.4);overflow:hidden}.bar i{display:block;height:100%;background:#7be36b;width:40%}.bar.lp i{background:#4cd0e6;width:85%}
+#home{flex:1;overflow:auto;position:relative}.view{padding:12px}
+#lobby{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#7cc6f5 0%,#cfeaff 45%,#f3d7e4 60%,#e9c3b3 100%)}
+#lobby .cl{position:absolute;border-radius:50%;background:#fff;opacity:.8;filter:blur(3px)}
+.bld{position:absolute;left:30%;right:6%;top:30%;height:36%;background:repeating-linear-gradient(90deg,#d9806f 0 18px,#f6e6df 18px 22px);border-radius:6px 6px 0 0;box-shadow:inset 0 -14px 0 #f3d9cf}
+.gnd{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-conic-gradient(#f0b9b0 0 25%,#f9dcd4 0 50%) 0 0/28px 28px;opacity:.85}
+.hud{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11px;color:#444;text-shadow:0 0 3px #fff;cursor:pointer;text-align:center}
+.hud .o{width:62px;height:62px;border-radius:50%;border:4px solid #bfe6f5;background:#fff;display:grid;place-items:center;font-size:26px;color:#ff6fae;position:relative;box-shadow:0 2px 6px #0003}
+.hud b{position:absolute;top:-6px;right:-6px;background:#c1121f;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.banner{position:absolute;right:3%;top:3%;width:62%;max-width:360px;padding:10px 8px;text-align:center;font-weight:900;color:#e6177a;background:repeating-linear-gradient(135deg,#ff6fae 0 8px,#ff9cc8 8px 16px);border:3px solid #fff;border-radius:14px;box-shadow:0 3px 8px #0003}
+.banner span{display:block;background:#fff;border-radius:10px;padding:8px 4px;font-size:18px}.banner small{display:block;color:#fff;font-size:12px;margin-top:3px}
+.perf{position:absolute;left:50%;bottom:17%;transform:translateX(-10%);width:120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:17px;line-height:1.1;color:#ff4f9a;background:#fff;border:5px double #ff9cc8;cursor:pointer;box-shadow:0 3px 10px #0003}
+.goals{position:absolute;right:4%;bottom:19%;padding:14px 16px;background:#fff;transform:rotate(-4deg);font:900 20px system-ui;color:#555;box-shadow:0 3px 6px #0003;cursor:pointer}
+.goals b{position:absolute;top:-10px;right:-10px;background:#c1121f;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.chr{position:absolute;left:-4%;bottom:12%;width:46%;max-width:240px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 64px system-ui;color:#fff;border:6px solid #fff;box-shadow:0 6px 16px #0004;cursor:pointer}
+.say{position:absolute;left:2%;right:2%;bottom:1%;background:rgba(255,255,255,.88);border-radius:14px;padding:6px 12px 10px;color:#3a2340;font-size:14px;min-height:62px}
+.say b{position:absolute;top:-13px;left:10px;background:#ff7fb0;color:#fff;border-radius:999px;padding:2px 22px;font-size:13px}.say p{margin:8px 0 0}
+#live{padding:0!important}.lv{display:flex;flex-direction:column;min-height:100%;background:linear-gradient(90deg,#d9aab3,#a8b6e0);color:#333}
+.lvtop{display:flex;align-items:center;gap:8px;padding:8px}.rb{width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#fff;color:#ff4f9a;font-size:22px;font-weight:900;box-shadow:0 2px 6px #0003}
+.dt{display:flex;flex:1}.dtab{flex:1;border:0;background:#fff;color:#666;font-weight:900;font-size:11px;padding:11px 2px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);margin-right:-8px}.dtab.on{background:#3d8bff;color:#fff;position:relative;z-index:1}
+.lvmain{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:0 8px 8px;flex:1;align-content:start}.cats{display:flex;flex-direction:column;gap:6px}
+.cat{border:0;color:#fff;background:var(--c);font-weight:800;font-size:11px;padding:16px 2px;border-radius:4px;opacity:.75}.cat.on{opacity:1;outline:2px solid #fff}
+.songs{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
+.sg{display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.65);border-left:5px solid #7fd6e0;border-radius:6px;padding:6px 8px;text-align:left;color:#333}.sg.on{background:#fff;transform:scale(1.02);box-shadow:0 3px 8px #0003}
+.lvl{font-size:11px;color:#5bb}.lvl b{display:block;font-size:22px}.nm b{display:block;font-size:14px}.nm small{opacity:.6}.stars{margin-left:auto;color:#777;font-size:12px}
+.det{grid-column:1/-1;background:rgba(110,140,225,.55);border-radius:10px;padding:10px;display:grid;grid-template-columns:110px 1fr;gap:8px}
+.jk{width:110px;height:110px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:6px;color:#fff;font-weight:900;font-size:14px;line-height:1.1;box-shadow:0 3px 8px #0004}.jk div{display:flex;gap:2px}.jk i{width:24px;height:24px;border-radius:50%;background:#fff;color:#444;font:800 9px/24px system-ui;text-align:center}
+.rec{display:grid;gap:4px;align-content:start}.rec small{color:#fff;font-weight:700;font-size:11px}.rr{display:flex;justify-content:space-between;background:var(--c);color:#fff;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:800}.rr b{font-size:15px}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.reh{border:0;border-radius:12px;background:#f1f1f1;color:#555;font-size:17px;font-weight:800;box-shadow:0 4px 0 #bbb}.acts #go{margin:0;font-size:19px;padding:12px}
+@media(min-width:760px){.lvmain{grid-template-columns:62px 1fr 340px}.det{grid-column:auto;align-self:start}}
+#mmenu{min-height:100%;position:relative;padding:46px 10px 12px;background:linear-gradient(#ebe47c 0 36%,#f6b8cc 36% 62%,#f3d4c8 62%);color:#333}
+.mt{position:absolute;left:0;top:8px;background:#fff;border:2px solid #ff4f9a;border-left:0;border-radius:0 16px 16px 0;padding:3px 26px 3px 14px;font-weight:800;font-size:14px}
+.mrow{display:grid;gap:10px}.mchar{display:flex;align-items:center;gap:8px}
+.mav{width:96px;height:96px;flex:none;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;color:#fff;font:900 34px system-ui;box-shadow:0 4px 10px #0004;cursor:pointer}
+.mq{background:rgba(255,255,255,.88);border-radius:10px;padding:8px 12px;font-size:14px;flex:1;color:#3a2340}.mq b{display:block;font-size:12px;color:#ff4f9a}
+.mbs{display:grid;gap:9px}.mb{text-align:left;color:#fff;background:var(--c);border:3px solid #fff;border-radius:6px 14px 6px 14px;padding:6px 14px 0;box-shadow:0 3px 6px #0003;overflow:hidden}
+.mb b{display:block;font-size:21px;font-style:italic;text-shadow:0 2px 0 #0003}.mb span{background:#fff;color:#444;font-size:11px;display:block;margin:3px -14px 0;padding:2px 14px}
+@media(min-width:760px){.mrow{grid-template-columns:1fr 1fr;align-items:start}.mchar{flex-direction:column;margin-top:20px}.mav{width:180px;height:180px;font-size:60px}}
+.back2{background:#fff;border:2px solid #ff4f9a;color:#ff4f9a;font-weight:800;border-radius:999px;padding:6px 14px;margin-bottom:8px}
+#fs{border:0;cursor:pointer}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;display:none;z-index:9}
+nav span.on{filter:brightness(1.12);outline:2px solid #fff}.hs{font-size:11px;color:#fff;font-weight:800}.top .cn{background:#fff;color:#d6347f;border-radius:10px;padding:1px 8px}
+h1{margin:4px 0 2px;font-size:22px;color:var(--pk)}p.sub{margin:0 0 10px;font-size:13px;opacity:.75}
+.tabs,.diff{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tab,.chip,.dbtn{border:2px solid var(--c,var(--pk));color:var(--c,var(--pk));background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.tab.on,.dbtn.on{background:var(--c,var(--pk));color:#fff}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.chip{display:flex;align-items:center;gap:6px;border-radius:12px;padding:4px 8px;font-size:12px;text-align:left}
+.chip.sel{background:var(--c);color:#fff}
+.av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px;background:var(--c);border:2px solid #fff}
+.sel .av{background:#fff;color:var(--c);border-color:#fff}
+.cnt{font-weight:700;margin:8px 0}
+#go{display:block;width:100%;margin:12px 0;padding:14px;font-size:20px;font-weight:800;border:0;border-radius:16px;color:#fff;background:linear-gradient(#ff6fae,#e6177a);box-shadow:0 4px 0 #a80f56;cursor:pointer}
+#go:disabled{filter:grayscale(1);opacity:.6}
+nav{display:flex;gap:2px;padding:4px 4px 0}
+nav span{flex:1;text-align:center;font-size:11px;font-weight:800;color:#fff;padding:8px 0;border-radius:10px 10px 0 0}
+#stage{display:none;flex:1;position:relative;background:radial-gradient(circle at 50% 10%,#5b2c83,#1c0f30)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#res{display:none;position:absolute;inset:0;background:rgba(20,5,30,.88);color:#fff;text-align:center;padding:24px 16px;overflow:auto}
+#res .big{font-size:80px;font-weight:900;color:#ffd84d;line-height:1}
+#res button{margin-top:16px;padding:12px 28px;border:0;border-radius:14px;font-size:18px;font-weight:800;background:var(--pk);color:#fff}
+</style></head>
+<body><div id="app">
+<div class="top"><span class="rank">Rank 2</span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;justify-content:flex-end;font-size:11px"><span class="cn">🪙 30000</span><span class="cn">❤ 0</span></div><div style="display:flex;align-items:center;gap:4px">EXP<div class="bar"><i></i></div><span class="hs">5/6</span>LP<div class="bar lp"><i></i></div><span class="hs">51/26</span></div></div><button id="fs" class="rank" style="font-size:16px" title="Full screen">⛶</button><span class="rank" style="font-size:13px">☰</span></div><div id="toast"></div>
+<div id="home"><div id="lobby"><i class="cl" style="left:8%;top:10%;width:90px;height:34px"></i><i class="cl" style="left:50%;top:22%;width:120px;height:40px"></i><div class="bld"></div><div class="gnd"></div>
+<div class="banner"><span>JKT48 Festival ♪</span><small>Special Live Series</small></div>
+<div class="hud" style="left:36%;top:52%" data-toast="Friends list coming soon"><div class="o">👤</div>Friends</div>
+<div class="hud" style="left:56%;top:52%" data-toast="Nothing new yet"><div class="o">❗</div>What’s New</div>
+<div class="hud" style="left:76%;top:52%" data-toast="Present box is empty"><div class="o">🎁<b>6</b></div>Present Box</div>
+<div class="perf" data-v="live">Performance Class</div>
+<div class="goals" data-toast="Goal: get an S rank!">Goals!!<b>!</b></div>
+<div class="chr" id="chr"></div><div class="say"><b id="sn"></b><p id="sq"></p></div></div>
+<div class="view" id="members" style="display:none;padding:0"><div id="mmenu"><div class="mt">Club Members Menu</div><div class="mrow"><div class="mchar"><div class="mav" id="mav"></div><div class="mq"><b id="mn"></b><span id="mqt"></span></div></div><div class="mbs">
+<button class="mb" style="--c:#ff4f9a" data-mm="team"><b>› Team Formation</b><span>Create teams</span></button>
+<button class="mb" style="--c:#ff9b21" data-toast="Practice coming soon"><b>› Practice</b><span>Improve club members!</span></button>
+<button class="mb" style="--c:#ff8f7a" data-toast="Special Practice coming soon"><b>› Special Practice</b><span>Idolize club members!</span></button>
+<button class="mb" style="--c:#b79be6" data-toast="Remove Member coming soon"><b>› Remove Member</b><span>Exchange club members for coins</span></button>
+<button class="mb" style="--c:#3fb0f0" data-mm="team"><b>› Member List</b><span>View all club members!</span></button>
+<button class="mb" style="--c:#5fe0a8" data-toast="School Idol Skills coming soon"><b>› School Idol Skills</b><span>Currently owned School Idol Skills</span></button>
+</div></div></div><div id="team" style="display:none;padding:12px"><button class="back2" data-mm="menu">↩ Club Members Menu</button>
+<h1>JKT48 School Idol Festival</h1>
+<p class="sub">Fan-made. Pick nine members for your center, choose a difficulty, then tap the circles in time.</p>
+<div class="tabs" id="tabs"></div>
+<div class="roster" id="roster"></div>
+<div class="cnt" id="cnt"></div>
+</div></div><div class="view" id="live" style="display:none"><div class="lv"><div class="lvtop"><button class="rb" data-v="lobby">↩</button><div class="dt" id="diff"></div></div><div class="lvmain"><div class="cats" id="cats"></div><div class="songs" id="songs"></div><div class="det"><div class="jk" id="jk"></div><div class="rec" id="rec"></div><div class="acts">
+<button class="reh" id="reh">Rehearsal</button><button id="go">Live ♪</button></div></div></div></div></div>
+</div>
+<div id="stage"><canvas id="cv"></canvas>
+<div id="res"><div>RESULT</div><div class="big" id="rr">S</div><h2 id="rs"></h2><div id="rd"></div><button id="back">Back to Home</button></div></div>
+<nav><span data-v="lobby" style="background:#6fdc9f">🏠 Home</span><span data-toast="Story coming soon" style="background:#ffb81f">Story</span><span data-v="members" style="background:#ff8f6b">Members</span><span data-v="live" style="background:#ee2a89">Live Show</span><span data-toast="Events coming soon" style="background:#ff7a7a">Events</span><span data-toast="Shop coming soon" style="background:#a88be0">Shop</span><span data-toast="Scout coming soon" style="background:#ff9ec0">Scout</span></nav>
+</div>
+<script>
+const T={
+Love:{c:'#ff4f9a',n:['Anindya Ramadhani','Aurellia','Aurhel Alana','Celline Thefani','Cynthia Yaputera','Fiony Alveria','Fritzy Rosmerian','Grace Octaviani','Hillary Abigail','Indah Cahya','Jazzlyn Trisha','Michelle Alexandra','Nayla Suji']},
+Dream:{c:'#12a9b9',n:['Adeline Wijaya','Febriola Sinambela','Freya Jayawardana','Gabriela Abigail','Gita Sekar Andarini','Greesella Adhalia','Helisma Putri','Jesslyn Elly','Marsha Lenathea','Nina Tutachia','Oline Manuel','Shabilqis Naila']},
+Passion:{c:'#f07a10',n:['Abigail Rachel','Angelina Christy','Catherina Vallencia','Cornelia Vanisa','Dena Natalia','Desy Natalia','Feni Fitriyanti','Jessica Chandra','Kathrina Irene','Lulu Salsabila','Michelle Levia','Mutiara Azzahra','Raisha Syifa','Ribka Budiman','Victoria Kimberly']},
+Trainee:{c:'#7a4fe0',n:['Afera Thalia','Astrella Virgiananda','Bong Aprilli','Carissa Dini','Christabella Bonita','Fahira Putri','Fatimah Azzahra','Hagia Sopia','Heidi Suyangga','Humaira Ramadhani','Jacqueline Immanuela','Jemima Evodie','Maxine Faye','Mikaela Kusjanto','Nur Intan','Putry Jazyta','Ralyne Van Irwan','Sona Kalyana']}};
+const D={Normal:{off:0,step:.5},Hard:{off:10,step:.5,dense:1},Expert:{off:20,step:.5,dense:1,full:1},Master:{off:30,step:.5,dense:1,full:1}};
+const SONGS=[{t:'Starlight Runway',a:'Team Love',k:'Love',lv:4,bpm:118,seed:7},{t:'Mirror Ball Summer',a:'Team Love',k:'Love',lv:5,bpm:130,seed:11},{t:'Teal Horizon',a:'Team Dream',k:'Dream',lv:5,bpm:126,seed:19},{t:'Blue Confetti',a:'Team Dream',k:'Dream',lv:6,bpm:140,seed:23},{t:'Crimson Encore',a:'Team Passion',k:'Passion',lv:6,bpm:136,seed:31},{t:'Ember Parade',a:'Team Passion',k:'Passion',lv:4,bpm:112,seed:37},{t:'First Rehearsal Day',a:'Trainee',k:'Other',lv:3,bpm:104,seed:41}];
+let cat='All',song=SONGS[0],rec={};
+const $=id=>document.getElementById(id);
+let team='Love',diff='Normal',sel=T.Love.n.slice(0,9).map(n=>[n,'Love']);
+const col=t=>T[t].c, ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+function drawHome(){
+ $('tabs').innerHTML=Object.keys(T).map(k=>`<button class="tab ${k==team?'on':''}" style="--c:${col(k)}" data-t="${k}">Team ${k}</button>`).join('');
+ $('roster').innerHTML=T[team].n.map(n=>{const s=sel.some(x=>x[0]==n);return `<button class="chip ${s?'sel':''}" style="--c:${col(team)}" data-n="${n}"><span class="av">${ini(n)}</span>${n}</button>`}).join('');
+ $('cnt').textContent=`Center: ${sel.length}/9 selected`;
+ drawLive();
+ $('go').disabled=sel.length!=9;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){team=b.dataset.t}
+ else if(b.dataset.n){const i=sel.findIndex(x=>x[0]==b.dataset.n);if(i>=0)sel.splice(i,1);else if(sel.length<9)sel.push([b.dataset.n,team])}
+ else if(b.dataset.d){diff=b.dataset.d}
+ else if(b.dataset.s){song=SONGS[+b.dataset.s]}
+ else if(b.dataset.cat){cat=b.dataset.cat;const f=SONGS.filter(s=>cat=='All'||s.k==cat);if(!f.includes(song))song=f[0]}else return;
+ drawHome();
+});
+drawHome();
+function drawLive(){
+ const di=Object.keys(D).indexOf(diff);
+ $('diff').innerHTML=Object.keys(D).map(k=>`<button class="dtab ${k==diff?'on':''}" data-d="${k}">${k.toUpperCase()}</button>`).join('');
+ $('cats').innerHTML=['All','Love','Dream','Passion','Other'].map(c=>`<button class="cat ${c==cat?'on':''}" style="--c:${c=='All'?'#3cc26b':c=='Other'?'#8aa':col(c)}" data-cat="${c}">${c}</button>`).join('');
+ $('songs').innerHTML=SONGS.map((s,i)=>s).map((s,i)=>(cat=='All'||s.k==cat)?`<button class="sg ${s==song?'on':''}" data-s="${i}"><span class="lvl">Lv<b>${s.lv+di}</b></span><span class="nm"><b>${s.t}</b><small>${s.a}</small></span><span class="stars">★★★★</span></button>`:'').join('');
+ const c=col(song.k=='Other'?'Trainee':song.k),r=rec[song.t+diff]||{h:0,c:0,n:0};
+ $('jk').style.background=`linear-gradient(150deg,${c},#2a1730)`;
+ $('jk').innerHTML=`<span>${song.t}</span><div>${sel.slice(0,3).map(x=>`<i>${ini(x[0])}</i>`).join('')}</div>`;
+ $('rec').innerHTML=`<small>All players clear rate ${(40+(song.seed*7+di*9)%50)}.${song.seed%10}${di}%</small><div class="rr" style="--c:#f08a24"><i>HIGH SCORE</i><b>${r.h}</b></div><div class="rr" style="--c:#e0407f"><i>MAX COMBO</i><b>${r.c}</b></div><div class="rr" style="--c:#5a4fe0"><i>CLEAR COUNT</i><b>${r.n}</b></div>`;
+}
+function mm(v){$('mmenu').style.display=v=='menu'?'block':'none';$('team').style.display=v=='team'?'block':'none';if(v=='menu')mmDraw()}
+function mmDraw(){const[n,t]=sel[(ci+2)%sel.length]||['JKT48','Love'];$('mav').style.background=col(t);$('mav').textContent=ini(n);$('mn').textContent=n.split(' ')[0];$('mqt').textContent=['Let’s do our best together!','Pick the nine for our next live!','Practice makes perfect!'][qi%3]}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mm]');if(m)mm(m.dataset.mm)});
+function fsToggle(){const d=document,e=d.documentElement,no=()=>toast('Full screen is not available here');
+ if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+ const f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f){no();return}
+ const p=f.call(e);if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(no)}
+function saveRec(){const k=song.t+diff,r=rec[k]||{h:0,c:0,n:0};r.h=Math.max(r.h,sc);r.c=Math.max(r.c,maxc);if(cnt.M<notes.length*.5)r.n++;rec[k]=r}
+const Q=['Let’s keep going until we reach our goals!','Nine of us on stage, let’s sparkle!','Tap in rhythm and we’ll get an S rank!','Ready for today’s Live Show?','Thank you for cheering for us!'];
+let ci=0,qi=0;
+function lobby(){const[n,t]=sel[ci%sel.length]||['JKT48','Love'];const c=$('chr');c.style.background=col(t);c.textContent=ini(n);$('sn').textContent=n.split(' ')[0];$('sq').textContent=Q[qi%Q.length]}
+function showView(v){if(v=='live')drawLive();if(v=='members')mm('menu');['lobby','members','live'].forEach(k=>$(k).style.display=k==v?'block':'none');document.querySelectorAll('nav span').forEach(s=>s.classList.toggle('on',s.dataset.v==v));if(v=='lobby')lobby()}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',1500)}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-v],[data-toast]');if(!x)return;if(x.dataset.v)showView(x.dataset.v);else toast(x.dataset.toast)});
+$('chr').onclick=()=>{ci++;qi++;lobby()};showView('lobby');
+// ---- game ----
+const cv=$('cv'),g=cv.getContext('2d');let W,H,dpr,cx,cy,R,r;
+function fit(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ cx=W/2;cy=H*.2;R=Math.min(W*.42,(H-cy)*.78);r=Math.max(20,Math.min(R*.2,34))}
+let A,t0,notes,sc,combo,maxc,cnt,fx,run,lastT,TR=1.1,maxScore;
+const lane=i=>{const a=Math.PI*i/8;return[cx-R*Math.cos(a),cy+R*Math.sin(a)]};
+function tone(f,t,d,type,v){const o=A.createOscillator(),gn=A.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn).connect(A.destination);o.start(t);o.stop(t+d)}
+const PENT=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];
+function start(){
+ $('home').style.display='none';$('stage').style.display='block';$('res').style.display='none';fit();
+ A=new (window.AudioContext||window.webkitAudioContext)();
+ const d=D[diff],bd=60/(song.bpm+d.off);t0=A.currentTime+1.8;notes=[];let l=4,seed=song.seed;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let b=4;b<68;b+=d.step){
+  if(d.step<1&&((b*2)%2==1)&&rnd()<(d.full?0:d.dense?.15:.5))continue;
+  l=Math.max(0,Math.min(8,l+Math.round((rnd()-.5)*(d.dense?6:4))));
+  notes.push({t:b*bd,l,hit:0});
+ }
+ for(let b=0;b<72;b++){const t=t0+b*bd;tone(60,t,.25,'sine',.5);tone(8000,t+bd/2,.03,'square',.03);if(b%4==2)tone(180,t,.1,'triangle',.25);tone(PENT[(b*3)%5]/2,t,bd*.9,'triangle',.07)}
+ sc=0;combo=0;maxc=0;cnt={P:0,G:0,O:0,B:0,M:0};fx=[];maxScore=notes.length*100*1.5;lastT=notes[notes.length-1].t;run=true;requestAnimationFrame(loop);
+}
+function judge(dt){dt=Math.abs(dt);return dt<.06?['PERFECT','P',100,'#ffd84d']:dt<.11?['GREAT','G',80,'#ff7ad0']:dt<.16?['GOOD','O',50,'#6fe0ff']:dt<.23?['BAD','B',20,'#aaa']:null}
+cv.addEventListener('pointerdown',e=>{
+ if(!run)return;const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
+ let bi=-1,bd=1e9;for(let i=0;i<9;i++){const[p,q]=lane(i),dd=Math.hypot(p-x,q-y);if(dd<bd){bd=dd;bi=i}}
+ if(bd>r*1.8)return;const[lx,ly]=lane(bi);fx.push({x:lx,y:ly,age:0,c:'#fff'});
+ const now=A.currentTime-t0;const n=notes.find(n=>!n.hit&&n.l==bi&&Math.abs(n.t-now)<.23);
+ if(!n)return;const j=judge(n.t-now);if(!j)return;
+ n.hit=1;cnt[j[1]]++;combo++;maxc=Math.max(maxc,combo);sc+=Math.round(j[2]*(1+Math.min(combo,50)/100));
+ tone(PENT[bi]*2,A.currentTime,.25,'sine',.25);fx.push({x:lx,y:ly,age:0,c:j[3],txt:j[0]});
+});
+function loop(){
+ if(!run)return;const now=A.currentTime-t0;g.clearRect(0,0,W,H);
+ // stage glow
+ const gr=g.createRadialGradient(cx,cy,0,cx,cy,R*1.3);gr.addColorStop(0,'rgba(255,120,200,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // top bar: score progress with C B A S markers
+ const pr=Math.min(1,sc/(maxScore*.8));g.fillStyle='rgba(255,255,255,.15)';g.fillRect(10,10,W-20,10);
+ const pg=g.createLinearGradient(10,0,W-10,0);pg.addColorStop(0,'#ff4fd8');pg.addColorStop(1,'#4cd0ff');g.fillStyle=pg;g.fillRect(10,10,(W-20)*pr,10);
+ g.fillStyle='#fff';g.font='bold 11px system-ui';g.textAlign='center';[['C',.25],['B',.5],['A',.75],['S',1]].forEach(([s,p])=>g.fillText(s,10+(W-20)*p-8,34));
+ g.font='bold 22px system-ui';g.textAlign='left';g.fillText(String(sc).padStart(7,'0'),12,58);
+ // lanes
+ g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=2;for(let i=0;i<9;i++){const[x,y]=lane(i);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke()}
+ // notes
+ for(const n of notes){if(n.hit)continue;const p=1-(n.t-now)/TR;
+  if(now-n.t>.23){n.hit=2;combo=0;cnt.M++;fx.push({x:lane(n.l)[0],y:lane(n.l)[1],age:0,c:'#f66',txt:'MISS'});continue}
+  if(p<0||p>1.3)continue;const[x,y]=lane(n.l),px=cx+(x-cx)*p,py=cy+(y-cy)*p,s=r*.9*Math.min(1,.3+p);
+  g.beginPath();g.arc(px,py,s,0,7);g.fillStyle='#fff7a8';g.fill();g.lineWidth=4;g.strokeStyle='#ff9a1f';g.stroke();}
+ // members
+ for(let i=0;i<9;i++){const[x,y]=lane(i),[nm,tm]=sel[i],c=col(tm);
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();
+  g.fillStyle='#fff';g.font=`bold ${Math.round(r*.7)}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(ini(nm),x,y);
+  g.font='bold 10px system-ui';g.textBaseline='alphabetic';g.fillText(nm.split(' ')[0].slice(0,10),x,y+r+12);}
+ // fx
+ for(const f of fx){f.age+=.03;g.globalAlpha=Math.max(0,1-f.age*1.6);g.strokeStyle=f.c;g.lineWidth=4;g.beginPath();g.arc(f.x,f.y,r*(1+f.age*2),0,7);g.stroke();
+  if(f.txt){g.fillStyle=f.c;g.font='900 26px system-ui';g.textAlign='center';g.fillText(f.txt,cx,cy+R*.45-f.age*20)}g.globalAlpha=1}
+ fx=fx.filter(f=>f.age<.7);
+ if(combo>1){g.fillStyle='#fff';g.font='bold 26px system-ui';g.textAlign='center';g.fillText(combo+' combo',cx,cy+R*.2)}
+ if(now>lastT+1.5){finish();return}
+ requestAnimationFrame(loop);
+}
+function finish(){run=false;saveRec();const p=sc/(maxScore*.8),rk=p>=1?'S':p>=.75?'A':p>=.5?'B':'C';
+ $('rr').textContent=rk;$('rs').textContent='Score '+sc;
+ $('rd').innerHTML=`PERFECT ${cnt.P} · GREAT ${cnt.G}<br>GOOD ${cnt.O} · BAD ${cnt.B} · MISS ${cnt.M}<br>Max combo ${maxc}`;$('res').style.display='block';A.close()}
+$('go').onclick=start;$('reh').onclick=start;$('fs').onclick=fsToggle;$('mav').onclick=()=>{ci++;qi++;mmDraw()};
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>setTimeout(()=>{if($('stage').style.display=='block')fit()},250));
+$('back').onclick=()=>{$('stage').style.display='none';$('home').style.display='block';showView('lobby')};
+addEventListener('resize',()=>{if($('stage').style.display=='block')fit()});
+</script></body></html>
