@@ -51,6 +51,9 @@ body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);over
 @media(min-width:760px){.mrow{grid-template-columns:1fr 1fr;align-items:start}.mchar{flex-direction:column;margin-top:20px}.mav{width:180px;height:180px;font-size:60px}}
 .back2{background:#fff;border:2px solid #ff4f9a;color:#ff4f9a;font-weight:800;border-radius:999px;padding:6px 14px;margin-bottom:8px}
 #fs{border:0;cursor:pointer}
+nav span{position:relative}.dot{position:absolute;top:-8px;right:2px;min-width:19px;height:19px;padding:0 3px;border-radius:50%;background:#b0121b;border:2px solid #fff;color:#fff;font:800 10px/15px system-ui;text-align:center;box-shadow:0 1px 3px #0005}
+#devp{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow:auto;padding:16px}.dbox{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;max-width:520px;margin:auto;display:grid;gap:8px}
+.dbox *{user-select:text;-webkit-user-select:text}.dbox input,.dbox select,.dbox textarea{padding:8px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;width:100%}.drow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}.dbox textarea{height:110px;font:11px monospace}.dbox button{padding:10px;border:0;border-radius:10px;background:var(--pk);color:#fff;font-weight:800}.dbox h3{margin:0}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;display:none;z-index:9}
 nav span.on{filter:brightness(1.12);outline:2px solid #fff}.hs{font-size:11px;color:#fff;font-weight:800}.top .cn{background:#fff;color:#d6347f;border-radius:10px;padding:1px 8px}
 h1{margin:4px 0 2px;font-size:22px;color:var(--pk)}p.sub{margin:0 0 10px;font-size:13px;opacity:.75}
@@ -74,7 +77,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #res button{margin-top:16px;padding:12px 28px;border:0;border-radius:14px;font-size:18px;font-weight:800;background:var(--pk);color:#fff}
 </style></head>
 <body><div id="app">
-<div class="top"><span class="rank">Rank 2</span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;justify-content:flex-end;font-size:11px"><span class="cn">🪙 30000</span><span class="cn">❤ 0</span></div><div style="display:flex;align-items:center;gap:4px">EXP<div class="bar"><i></i></div><span class="hs">5/6</span>LP<div class="bar lp"><i></i></div><span class="hs">51/26</span></div></div><button id="fs" class="rank" style="font-size:16px" title="Full screen">⛶</button><span class="rank" style="font-size:13px">☰</span></div><div id="toast"></div>
+<div class="top"><span class="rank">Rank 2</span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;justify-content:flex-end;font-size:11px"><span class="cn">🪙 30000</span><span class="cn">❤ 0</span></div><div style="display:flex;align-items:center;gap:4px">EXP<div class="bar"><i></i></div><span class="hs">5/6</span>LP<div class="bar lp"><i></i></div><span class="hs">51/26</span></div></div><button id="fs" class="rank" style="font-size:16px" title="Full screen">⛶</button><span class="rank" style="font-size:13px">☰</span></div><div id="toast"></div><div id="devp"><div class="dbox"><h3>DEV · Chart Maker</h3><p class="sub">Dev only. Your audio file stays on this device.</p><input type="file" id="df" accept="audio/*"><div class="drow"><input id="dtn" placeholder="Song title"><input id="dbp" type="number" placeholder="BPM"><select id="ddf"><option>Normal</option><option>Hard</option><option>Expert</option></select></div><button id="dgen">Auto-generate chart</button><textarea id="djs" placeholder="Chart JSON (copy to export, paste to import)"></textarea><button id="dimp">Import JSON</button><button id="dadd">Add to song list</button><button id="dcl" style="background:#888">Close</button><div id="dst"></div></div></div>
 <div id="home"><div id="lobby"><i class="cl" style="left:8%;top:10%;width:90px;height:34px"></i><i class="cl" style="left:50%;top:22%;width:120px;height:40px"></i><div class="bld"></div><div class="gnd"></div>
 <div class="banner"><span>JKT48 Festival ♪</span><small>Special Live Series</small></div>
 <div class="hud" style="left:36%;top:52%" data-toast="Friends list coming soon"><div class="o">👤</div>Friends</div>
@@ -96,12 +99,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <div class="tabs" id="tabs"></div>
 <div class="roster" id="roster"></div>
 <div class="cnt" id="cnt"></div>
-</div></div><div class="view" id="live" style="display:none"><div class="lv"><div class="lvtop"><button class="rb" data-v="lobby">↩</button><div class="dt" id="diff"></div></div><div class="lvmain"><div class="cats" id="cats"></div><div class="songs" id="songs"></div><div class="det"><div class="jk" id="jk"></div><div class="rec" id="rec"></div><div class="acts">
+</div></div><div class="view" id="live" style="display:none"><div class="lv"><div class="lvtop"><button class="rb" data-v="lobby">↩</button><div class="dt" id="diff"></div><button id="devb" class="rb" style="display:none;width:auto;padding:0 10px;font-size:12px">DEV</button></div><div class="lvmain"><div class="cats" id="cats"></div><div class="songs" id="songs"></div><div class="det"><div class="jk" id="jk"></div><div class="rec" id="rec"></div><div class="acts">
 <button class="reh" id="reh">Rehearsal</button><button id="go">Live ♪</button></div></div></div></div></div>
 </div>
 <div id="stage"><canvas id="cv"></canvas>
 <div id="res"><div>RESULT</div><div class="big" id="rr">S</div><h2 id="rs"></h2><div id="rd"></div><button id="back">Back to Home</button></div></div>
-<nav><span data-v="lobby" style="background:#6fdc9f">🏠 Home</span><span data-toast="Story coming soon" style="background:#ffb81f">Story</span><span data-v="members" style="background:#ff8f6b">Members</span><span data-v="live" style="background:#ee2a89">Live Show</span><span data-toast="Events coming soon" style="background:#ff7a7a">Events</span><span data-toast="Shop coming soon" style="background:#a88be0">Shop</span><span data-toast="Scout coming soon" style="background:#ff9ec0">Scout</span></nav>
+<nav><span data-v="lobby" style="background:#6fdc9f">🏠 Home</span><span data-toast="Story coming soon" style="background:#ffb81f">Story<i class="dot">!</i></span><span data-v="members" style="background:#ff8f6b">Members<i class="dot">!</i></span><span data-v="live" style="background:#ee2a89">Live Show<i class="dot">99</i></span><span data-toast="Events coming soon" style="background:#ff7a7a">Events</span><span data-toast="Shop coming soon" style="background:#a88be0">Shop<i class="dot">!</i></span><span data-toast="Scout coming soon" style="background:#ff9ec0">Scout<i class="dot">!</i></span></nav>
 </div>
 <script>
 const T={
@@ -153,28 +156,28 @@ function saveRec(){const k=song.t+diff,r=rec[k]||{h:0,c:0,n:0};r.h=Math.max(r.h,
 const Q=['Let’s keep going until we reach our goals!','Nine of us on stage, let’s sparkle!','Tap in rhythm and we’ll get an S rank!','Ready for today’s Live Show?','Thank you for cheering for us!'];
 let ci=0,qi=0;
 function lobby(){const[n,t]=sel[ci%sel.length]||['JKT48','Love'];const c=$('chr');c.style.background=col(t);c.textContent=ini(n);$('sn').textContent=n.split(' ')[0];$('sq').textContent=Q[qi%Q.length]}
-function showView(v){if(v=='live')drawLive();if(v=='members')mm('menu');['lobby','members','live'].forEach(k=>$(k).style.display=k==v?'block':'none');document.querySelectorAll('nav span').forEach(s=>s.classList.toggle('on',s.dataset.v==v));if(v=='lobby')lobby()}
+function showView(v){document.querySelectorAll('nav span[data-v="'+v+'"] .dot').forEach(d=>d.remove());if(v=='live')drawLive();if(v=='members')mm('menu');['lobby','members','live'].forEach(k=>$(k).style.display=k==v?'block':'none');document.querySelectorAll('nav span').forEach(s=>s.classList.toggle('on',s.dataset.v==v));if(v=='lobby')lobby()}
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',1500)}
-document.addEventListener('click',e=>{const x=e.target.closest('[data-v],[data-toast]');if(!x)return;if(x.dataset.v)showView(x.dataset.v);else toast(x.dataset.toast)});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-v],[data-toast]');if(!x)return;if(x.dataset.v)showView(x.dataset.v);else{toast(x.dataset.toast);const d=x.querySelector('.dot');if(d)d.remove()}});
 $('chr').onclick=()=>{ci++;qi++;lobby()};showView('lobby');
 // ---- game ----
 const cv=$('cv'),g=cv.getContext('2d');let W,H,dpr,cx,cy,R,r;
 function fit(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
- cx=W/2;cy=H*.2;R=Math.min(W*.42,(H-cy)*.78);r=Math.max(20,Math.min(R*.2,34))}
+ cx=W/2;cy=H*.24;r=Math.max(22,Math.min(W*.06,H*.09,46));R=W/2-r-6;Ry=H*.6}
 let A,t0,notes,sc,combo,maxc,cnt,fx,run,lastT,TR=1.1,maxScore;
-const lane=i=>{const a=Math.PI*i/8;return[cx-R*Math.cos(a),cy+R*Math.sin(a)]};
+var Ry=0;const lane=i=>{const a=Math.PI*i/8;return[cx-R*Math.cos(a),cy+Ry*Math.sin(a)]};
 function tone(f,t,d,type,v){const o=A.createOscillator(),gn=A.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn).connect(A.destination);o.start(t);o.stop(t+d)}
 const PENT=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];
 function start(){
  $('home').style.display='none';$('stage').style.display='block';$('res').style.display='none';fit();
  A=new (window.AudioContext||window.webkitAudioContext)();
  const d=D[diff],bd=60/(song.bpm+d.off);t0=A.currentTime+1.8;notes=[];let l=4,seed=song.seed;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let b=4;b<68;b+=d.step){
+ if(song.chart){notes=song.chart.map(([t,l])=>({t,l,hit:0}))}else for(let b=4;b<68;b+=d.step){
   if(d.step<1&&((b*2)%2==1)&&rnd()<(d.full?0:d.dense?.15:.5))continue;
   l=Math.max(0,Math.min(8,l+Math.round((rnd()-.5)*(d.dense?6:4))));
   notes.push({t:b*bd,l,hit:0});
  }
- for(let b=0;b<72;b++){const t=t0+b*bd;tone(60,t,.25,'sine',.5);tone(8000,t+bd/2,.03,'square',.03);if(b%4==2)tone(180,t,.1,'triangle',.25);tone(PENT[(b*3)%5]/2,t,bd*.9,'triangle',.07)}
+ if(song.buf){const s=A.createBufferSource();s.buffer=song.buf;s.connect(A.destination);s.start(t0)}else for(let b=0;b<72;b++){const t=t0+b*bd;tone(60,t,.25,'sine',.5);tone(8000,t+bd/2,.03,'square',.03);if(b%4==2)tone(180,t,.1,'triangle',.25);tone(PENT[(b*3)%5]/2,t,bd*.9,'triangle',.07)}
  sc=0;combo=0;maxc=0;cnt={P:0,G:0,O:0,B:0,M:0};fx=[];maxScore=notes.length*100*1.5;lastT=notes[notes.length-1].t;run=true;requestAnimationFrame(loop);
 }
 function judge(dt){dt=Math.abs(dt);return dt<.06?['PERFECT','P',100,'#ffd84d']:dt<.11?['GREAT','G',80,'#ff7ad0']:dt<.16?['GOOD','O',50,'#6fe0ff']:dt<.23?['BAD','B',20,'#aaa']:null}
@@ -190,7 +193,7 @@ cv.addEventListener('pointerdown',e=>{
 function loop(){
  if(!run)return;const now=A.currentTime-t0;g.clearRect(0,0,W,H);
  // stage glow
- const gr=g.createRadialGradient(cx,cy,0,cx,cy,R*1.3);gr.addColorStop(0,'rgba(255,120,200,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const gr=g.createRadialGradient(cx,cy,0,cx,cy,Ry);gr.addColorStop(0,'rgba(255,120,200,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
  // top bar: score progress with C B A S markers
  const pr=Math.min(1,sc/(maxScore*.8));g.fillStyle='rgba(255,255,255,.15)';g.fillRect(10,10,W-20,10);
  const pg=g.createLinearGradient(10,0,W-10,0);pg.addColorStop(0,'#ff4fd8');pg.addColorStop(1,'#4cd0ff');g.fillStyle=pg;g.fillRect(10,10,(W-20)*pr,10);
@@ -210,17 +213,42 @@ function loop(){
   g.font='bold 10px system-ui';g.textBaseline='alphabetic';g.fillText(nm.split(' ')[0].slice(0,10),x,y+r+12);}
  // fx
  for(const f of fx){f.age+=.03;g.globalAlpha=Math.max(0,1-f.age*1.6);g.strokeStyle=f.c;g.lineWidth=4;g.beginPath();g.arc(f.x,f.y,r*(1+f.age*2),0,7);g.stroke();
-  if(f.txt){g.fillStyle=f.c;g.font='900 26px system-ui';g.textAlign='center';g.fillText(f.txt,cx,cy+R*.45-f.age*20)}g.globalAlpha=1}
+  if(f.txt){g.fillStyle=f.c;g.font='900 26px system-ui';g.textAlign='center';g.fillText(f.txt,cx,cy+Ry*.45-f.age*20)}g.globalAlpha=1}
  fx=fx.filter(f=>f.age<.7);
- if(combo>1){g.fillStyle='#fff';g.font='bold 26px system-ui';g.textAlign='center';g.fillText(combo+' combo',cx,cy+R*.2)}
+ if(combo>1){g.fillStyle='#fff';g.font='bold 26px system-ui';g.textAlign='center';g.fillText(combo+' combo',cx,cy+Ry*.28)}
  if(now>lastT+1.5){finish();return}
  requestAnimationFrame(loop);
 }
 function finish(){run=false;saveRec();const p=sc/(maxScore*.8),rk=p>=1?'S':p>=.75?'A':p>=.5?'B':'C';
  $('rr').textContent=rk;$('rs').textContent='Score '+sc;
  $('rd').innerHTML=`PERFECT ${cnt.P} · GREAT ${cnt.G}<br>GOOD ${cnt.O} · BAD ${cnt.B} · MISS ${cnt.M}<br>Max combo ${maxc}`;$('res').style.display='block';A.close()}
-$('go').onclick=start;$('reh').onclick=start;$('fs').onclick=fsToggle;$('mav').onclick=()=>{ci++;qi++;mmDraw()};
+$('go').onclick=start;$('reh').onclick=start;$('fs').onclick=fsToggle;
+// ---- dev chart maker ----
+let dv={chart:null,buf:null,fl:null,tap:0};
+function devOn(){$('devb').style.display='inline-block';toast('Dev tools unlocked')}
+if(/[?&]dev/.test(location.search))devOn();
+document.querySelector('.rank').onclick=()=>{if(++dv.tap>=5){dv.tap=0;devOn()}};
+$('devb').onclick=()=>$('devp').style.display='block';$('dcl').onclick=()=>$('devp').style.display='none';
+function flux(b){const x=b.getChannelData(0),H=512,n=Math.floor(x.length/H),e=new Float32Array(n),lo=new Float32Array(n),f=new Float32Array(n);let lp=0;
+ for(let k=0;k<n;k++){let s=0,l=0;for(let i=0;i<H;i++){const v=x[k*H+i];lp+=.05*(v-lp);s+=v*v;l+=lp*lp}e[k]=Math.sqrt(s/H);lo[k]=Math.sqrt(l/H)}
+ for(let k=1;k<n;k++)f[k]=Math.max(0,e[k]-e[k-1]);return{f,e,lo,hop:H/b.sampleRate}}
+function detBpm({f,hop}){let best=120,bs=0;for(let bp=70;bp<=180;bp+=.5){const lag=Math.round(60/bp/hop);let s=0;for(let k=0;k+lag<f.length;k++)s+=f[k]*f[k+lag];if(s>bs){bs=s;best=bp}}return best}
+$('df').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('dst').textContent='Decoding…';
+ try{const ac=new (window.AudioContext||window.webkitAudioContext)();dv.buf=await ac.decodeAudioData(await f.arrayBuffer());ac.close();
+  if(!$('dtn').value)$('dtn').value=f.name.replace(/\.[^.]+$/,'');dv.fl=flux(dv.buf);const bp=detBpm(dv.fl);$('dbp').value=Math.round(bp);
+  $('dst').textContent='Loaded '+dv.buf.duration.toFixed(1)+'s, BPM ~'+Math.round(bp)}catch(x){$('dst').textContent='Could not decode this file'}};
+$('dgen').onclick=()=>{if(!dv.fl){$('dst').textContent='Load an audio file first';return}
+ const{f,e,lo,hop}=dv.fl,gap={Normal:.3,Hard:.22,Expert:.15}[$('ddf').value],W=Math.round(1/hop),ch=[];let last=-9,ln=4,seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let k=2;k<f.length-2;k++){let m=0;const a=Math.max(0,k-W),z=Math.min(f.length,k+W);for(let j=a;j<z;j+=4)m+=f[j];m/=((z-a)/4);
+  if(f[k]>m*1.6+.002&&f[k]>=f[k-1]&&f[k]>=f[k+1]){const t=k*hop;if(t-last<gap||t<1.2)continue;last=t;
+   const r=lo[k]/(e[k]+1e-6);let tg=Math.round((1-Math.min(1,r))*10-1+(rnd()-.5)*2);tg=Math.max(0,Math.min(8,tg));
+   ln=Math.max(0,Math.min(8,ln+Math.max(-3,Math.min(3,tg-ln))));if(ch.length&&ch[ch.length-1][1]==ln)ln=ln<8?ln+1:ln-1;ch.push([+t.toFixed(3),ln])}}
+ dv.chart=ch;$('djs').value=JSON.stringify({title:$('dtn').value,bpm:+$('dbp').value,notes:ch});$('dst').textContent=ch.length+' notes generated'};
+$('dimp').onclick=()=>{try{const j=JSON.parse($('djs').value);dv.chart=j.notes;if(j.title)$('dtn').value=j.title;if(j.bpm)$('dbp').value=j.bpm;$('dst').textContent=j.notes.length+' notes imported'}catch(x){$('dst').textContent='Invalid JSON'}};
+$('dadd').onclick=()=>{if(!dv.chart||!dv.chart.length){$('dst').textContent='Generate or import a chart first';return}
+ const n=dv.chart.length,dur=dv.chart[n-1][0]||1,s={t:$('dtn').value||'Dev song',a:'Dev chart',k:'Other',lv:Math.max(3,Math.min(9,Math.round(n/dur*1.8))),bpm:+$('dbp').value||120,seed:1,chart:dv.chart,buf:dv.buf};
+ SONGS.push(s);song=s;cat='Other';drawLive();$('devp').style.display='none';toast('Added under Other')};$('mav').onclick=()=>{ci++;qi++;mmDraw()};
 for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>setTimeout(()=>{if($('stage').style.display=='block')fit()},250));
 $('back').onclick=()=>{$('stage').style.display='none';$('home').style.display='block';showView('lobby')};
 addEventListener('resize',()=>{if($('stage').style.display=='block')fit()});
-</script></body></html> 
+</script></body></html>
